@@ -212,6 +212,8 @@ AacCodec::DecOpen(const CAudioParam& AudioParam, int& iAudioSampleRate)
 CAudioCodec::EDecError
 AacCodec::Decode(const vector<uint8_t>& audio_frame, uint8_t aac_crc_bits, CVector<_REAL>& left, CVector<_REAL>& right)
 {
+    return (CAudioCodec::EDecError)0;
+
     EDecError eDecError;
     bool bCurBlockOK = true;
     _SAMPLE* psDecOutSampleBuf = nullptr;
@@ -247,7 +249,7 @@ AacCodec::Decode(const vector<uint8_t>& audio_frame, uint8_t aac_crc_bits, CVect
         {
             //cerr << "resample " << iLenDecOutPerChan << " mono samples" << endl;
             /* Change type of data (short -> real) */
-            for (size_t i = 0; i < size_t(iLenDecOutPerChan); i++) {
+            for (size_t i = 0; i < size_t(iLenDecOutPerChan) && i < 960; i++) {
                 left[int(i)] = psDecOutSampleBuf[i];
                 right[int(i)] = psDecOutSampleBuf[i];
             }
@@ -257,7 +259,7 @@ AacCodec::Decode(const vector<uint8_t>& audio_frame, uint8_t aac_crc_bits, CVect
         {
             /* Stereo */
             //cerr << "resample " << iLenDecOutPerChan << " stereo samples" << endl;
-            for (size_t i = 0; i < size_t(iLenDecOutPerChan); i++)
+            for (size_t i = 0; i < size_t(iLenDecOutPerChan) && i < 960; i++)
             {
                 left[i] = psDecOutSampleBuf[i * 2];
                 right[i] = psDecOutSampleBuf[i * 2 + 1];

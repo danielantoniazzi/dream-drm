@@ -469,6 +469,8 @@ void CSoundInPulse::Close_HW()
 
 void CSoundInPulse::SetBufferSize_HW()
 {
+        if (!pa_s) return;
+
 #ifdef PA_STREAM_FIX_RATE /* used to check for at least version 0.9.8 */
 	pa_buffer_attr pa_attr;
 	pa_attr.maxlength = PA_RECORD_MAXLENGTH;			// Maximum length of the buffer.
